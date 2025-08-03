@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美丽时光美容院 - 在线预约</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-spa"></i>
+                <span>美丽时光</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#services" class="nav-link">服务项目</a>
+                <a href="#booking" class="nav-link">在线预约</a>
+                <a href="#query" class="nav-link">查询预约</a>
+                <a href="#admin" class="nav-link admin-link">管理后台</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页部分 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>美丽时光美容院</h1>
+            <p>专业美容护理，让您焕发自然光彩</p>
+            <button class="cta-button" onclick="showSection('booking')">
+                <i class="fas fa-calendar-plus"></i>
+                立即预约
+            </button>
+        </div>
+        <div class="hero-image">
+            <div class="beauty-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务项目 -->
+    <section id="services" class="services hidden">
+        <div class="container">
+            <h2>我们的服务</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-magic"></i>
+                    <h3>面部护理</h3>
+                    <p>深层清洁、补水保湿、抗衰老护理</p>
+                    <span class="price">¥288-588</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>美甲美睫</h3>
+                    <p>专业美甲设计、睫毛嫁接、眉毛造型</p>
+                    <span class="price">¥168-388</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>身体护理</h3>
+                    <p>全身按摩、淋巴排毒、身体塑形</p>
+                    <span class="price">¥388-888</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>皮肤管理</h3>
+                    <p>痘痘治疗、美白祛斑、毛孔收缩</p>
+                    <span class="price">¥488-1288</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预约表单 -->
+    <section id="booking" class="booking hidden">
+        <div class="container">
+            <h2>在线预约</h2>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">姓名</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">手机号</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceType">服务项目</label>
+                        <select id="serviceType" name="serviceType" required>
+                            <option value="">请选择服务项目</option>
+                            <option value="面部护理">面部护理</option>
+                            <option value="美甲美睫">美甲美睫</option>
+                            <option value="身体护理">身体护理</option>
+                            <option value="皮肤管理">皮肤管理</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">预约日期</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentTime">预约时间</label>
+                        <select id="appointmentTime" name="appointmentTime" required>
+                            <option value="">请选择时间</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="beautician">指定美容师</label>
+                        <select id="beautician" name="beautician">
+                            <option value="">不指定</option>
+                            <option value="小雅">小雅老师</option>
+                            <option value="小美">小美老师</option>
+                            <option value="小丽">小丽老师</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">备注信息</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="请输入特殊需求或备注信息"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-check"></i>
+                    确认预约
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 查询预约 -->
+    <section id="query" class="query hidden">
+        <div class="container">
+            <h2>查询预约</h2>
+            <div class="query-form">
+                <div class="form-group">
+                    <label for="queryPhone">请输入预约时的手机号</label>
+                    <input type="tel" id="queryPhone" placeholder="手机号码">
+                </div>
+                <button onclick="queryAppointments()" class="query-button">
+                    <i class="fas fa-search"></i>
+                    查询预约
+                </button>
+            </div>
+            
+            <div id="queryResults" class="query-results"></div>
+        </div>
+    </section>
+
+    <!-- 管理后台 -->
+    <section id="admin" class="admin hidden">
+        <div class="container">
+            <div class="admin-header">
+                <h2>管理后台</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <span class="stat-number" id="totalAppointments">0</span>
+                            <span class="stat-label">总预约数</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-number" id="pendingAppointments">0</span>
+                            <span class="stat-label">待处理</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <span class="stat-number" id="completedAppointments">0</span>
+                            <span class="stat-label">已完成</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-content">
+                <div class="admin-filters">
+                    <select id="statusFilter">
+                        <option value="">全部状态</option>
+                        <option value="待确认">待确认</option>
+                        <option value="已确认">已确认</option>
+                        <option value="已完成">已完成</option>
+                        <option value="已取消">已取消</option>
+                    </select>
+                    <input type="date" id="dateFilter">
+                    <button onclick="filterAppointments()" class="filter-button">筛选</button>
+                </div>
+                
+                <div class="appointments-table">
+                    <table id="appointmentsTable">
+                        <thead>
+                            <tr>
+                                <th>预约编号</th>
+                                <th>客户姓名</th>
+                                <th>手机号</th>
+                                <th>服务项目</th>
+                                <th>预约时间</th>
+                                <th>美容师</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

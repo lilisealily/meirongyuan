@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "name": "meirongyuan-booking",
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "functions": {},
+  "env": {
+    "VITE_SUPABASE_URL": "https://hwwdgwqslfqytjefncso.supabase.co",
+    "VITE_SUPABASE_ANON_KEY": "sb_publishable_-Afolid4W4hTt_DZjjFPIw_TbrgQxNV"
+  }
+}
